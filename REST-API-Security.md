@@ -1,4 +1,4 @@
-When submitting an API request to our servers, you need to use your API Key to sign the HTTP request.
+When submitting an API request to our servers, you need to use your API Key to sign the HTTP request. 
 
 In order to do that, you will need to add three headers to your HTTP request:
 
