@@ -10,7 +10,7 @@ In order to do that, you will need to add three headers to your HTTP request:
 
 **X-SIGNATURE**: This will need to be set to the generated signature for this request.
 
-In order to generate the signature, you will need to concatenate various elements of data from the request, before using the API key to sign that data.
+In order to generate the signature, you will need to concatenate various elements of data from the request, before using the API key to sign that data (`\n` = NEWLINE).
 
 ```
 HTTP METHOD (in upper case) + \n + URI + \n + NOUNCE + \n + ISOTIMESTAMP + \n IDENTITY (value of X-IDENTITY header) + \n ( + BASE64_POSTED_DATA (if sending a POST request) )
