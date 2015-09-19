@@ -4,5 +4,4 @@ The IDVKey APIs will allow you to integrate it's capabilities with your website,
 
 In order to use the APIs, you will need to first obtain an API key from the [IDVKey Portal](https://portal.idvkey.com).
 
-When performing API operations, you will need to use your API key to sign your REST request as described in 
-[REST API Security](REST-API-Security)
+The easiest way to do so is to use any of our SDKs. We currently provide a Java SDK, and more will follow in the future.
