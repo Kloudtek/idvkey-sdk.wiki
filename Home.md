@@ -27,6 +27,6 @@ With this operation, you will be able to able to send an approval request to a u
 
 For example when your user asks to change his email address, you could send him an approval request saying 'Please confirm your change of email address to mynewemail@mail.com'.
 
-# Generic notification (coming soon)
+### Generic notification (coming soon)
 
 With this operation, you can send a notification where you can specify what will be displayed to the user, and optionally various data inputs for the user to send a response (buttons, text input fields, etc)
