@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 
 The IDVKey API and SDK (Software) allow you to allow your users/customers/employees/etc to use IDVKey to securely authenticate themselves with your website/service/organization/etc
 
@@ -6,22 +6,22 @@ We provide various SDKs that allow you easily integration with your preferred pr
 
 If we don't provide an SDK or plugin that fulfills your requirements, then you can create one yourself by using our [REST API](REST API).
 
-### SDKs
+## SDKs
 
 [Java](Java SDK)  
 PHP (Coming soon)
 
-### Supported Operations
+## Supported Operations
 
-# Link user to your service
+### Link user to your service
 
 Before you are able to interact with a user's IDVKey, you need to submit a user link approval request. Once the user has approved the request, you will be able to perform all other supported operations
 
-# Authenticate user
+### Authenticate user
 
 With this operation, you will be able to use IDVKey to securely authenticate himself with your service.
 
-# Request approval
+### Request approval
 
 With this operation, you will be able to able to send an approval request to a user with a description of what he's approving, to which the user will be able to either approve or deny.
 
