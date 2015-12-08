@@ -20,7 +20,7 @@ When sending a notification that expects a response in a context-sensitive opera
 So typically when you perform an operation, the user experience flow will be following:
 
 1. User accesses web form, and fills in the details
-2. User submits form, operation is executed and user proceeds to next step
+1. User submits form, operation is executed and user proceeds to next step
 
 ## Supported Operations
 
