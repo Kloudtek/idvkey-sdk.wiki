@@ -11,6 +11,12 @@ If we don't provide an SDK or plugin that fulfills your requirements, then you c
 [Java](Java SDK)  
 PHP (Coming soon)
 
+## Operation principles
+
+With this SDK, you will be able to send notifications to your users, that he will be able to respond to. A typical example would be an approval notification which allows the user to securely confirm he approves a sensitive operation to be performed. See below for the full list of supported operations/notifications.
+
+
+
 ## Supported Operations
 
 ### Link user to your service
