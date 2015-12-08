@@ -15,7 +15,12 @@ PHP (Coming soon)
 
 With this SDK, you will be able to send notifications to your users, that he will be able to respond to. A typical example would be an approval notification which allows the user to securely confirm he approves a sensitive operation to be performed. See below for the full list of supported operations/notifications.
 
+When sending a notification that expects a response in a context-sensitive operation (a typical example being to ask the user to approve a specific operation based on his inputs, like a bank transfer for example), this will require some changes to your UI flow.
 
+So typically when you perform an operation, the user experience flow will be following:
+
+1. User accesses web form, and fills in the details
+2. User submits form, operation is executed and user proceeds to next step
 
 ## Supported Operations
 
