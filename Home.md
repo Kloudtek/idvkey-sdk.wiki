@@ -17,10 +17,18 @@ With this SDK, you will be able to send notifications to your users, that he wil
 
 When sending a notification that expects a response in a context-sensitive operation (a typical example being to ask the user to approve a specific operation based on his inputs, like a bank transfer for example), this will require some changes to your UI flow.
 
-So typically when you perform an operation, the user experience flow will be following:
+So typically when you perform an operation, the operation flow will be following:
 
-1. User accesses web form, and fills in the details
-1. User submits form, operation is executed and user proceeds to next step
+1) User accesses web form, and fills in the details
+2) Web server uses input to perform the operation, and returns an appropriate page afterwards (for example confirmation page)
+
+When using IDVKey this operation will need to be done in two steps:
+
+1) User accesses web form, and fills in the details
+2) Server uses the input to send a request to the IDVKey API (ie. in the case of bank transfer it would request the user to approve "transfer from account XXXX to account YYYY for the amount of ZZZZ"), which will return an operation id. The server then needs to store those inputs in some manner (database, session, etc), and then send a redirect to the IDVKey servers for the approval to proceed (with a 'callback' url specified)
+3) Once the approval has been completed, the IDVKey server will redirect the browser back to your website at the 'callback' url (the operation id will be appended as a request parameter 'opId'). The server then call the IDVKey api using the opId to verify if the operation has been approved or denied, and if approved it will use the opId to retrieve the operation details and proceed with the operation.
+
+*In the future will provide a javascript library that will allow you to perform the same operation without having to persist the data in a database or session (by using AJAX technology)*
 
 ## Supported Operations
 
