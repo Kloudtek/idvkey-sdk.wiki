@@ -19,14 +19,14 @@ When sending a notification that expects a response in a context-sensitive opera
 
 So typically when you perform an operation, the operation flow will be following:
 
-1) User accesses web form, and fills in the details
-2) Web server uses input to perform the operation, and returns an appropriate page afterwards (for example confirmation page)
+1. User accesses web form, and fills in the details
+1. Web server uses input to perform the operation, and returns an appropriate page afterwards (for example confirmation page)
 
 When using IDVKey this operation will need to be done in two steps:
 
-1) User accesses web form, and fills in the details
-2) Server uses the input to send a request to the IDVKey API (ie. in the case of bank transfer it would request the user to approve "transfer from account XXXX to account YYYY for the amount of ZZZZ"), which will return an operation id. The server then needs to store those inputs in some manner (database, session, etc), and then send a redirect to the IDVKey servers for the approval to proceed (with a 'callback' url specified)
-3) Once the approval has been completed, the IDVKey server will redirect the browser back to your website at the 'callback' url (the operation id will be appended as a request parameter 'opId'). The server then call the IDVKey api using the opId to verify if the operation has been approved or denied, and if approved it will use the opId to retrieve the operation details and proceed with the operation.
+1. User accesses web form, and fills in the details
+1. Server uses the input to send a request to the IDVKey API (ie. in the case of bank transfer it would request the user to approve "transfer from account XXXX to account YYYY for the amount of ZZZZ"), which will return an operation id. The server then needs to store those inputs in some manner (database, session, etc), and then send a redirect to the IDVKey servers for the approval to proceed (with a 'callback' url specified)
+1. Once the approval has been completed, the IDVKey server will redirect the browser back to your website at the 'callback' url (the operation id will be appended as a request parameter 'opId'). The server then call the IDVKey api using the opId to verify if the operation has been approved or denied, and if approved it will use the opId to retrieve the operation details and proceed with the operation.
 
 *In the future will provide a javascript library that will allow you to perform the same operation without having to persist the data in a database or session (by using AJAX technology)*
 
