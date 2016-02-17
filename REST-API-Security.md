@@ -78,3 +78,15 @@ So using the key above you would sign the data which would generate the followin
 ```
 aFRyoKNJxKPtZW4+cywAdiYcIbUbb9ZH5wkzxkG0t0Y=
 ```
+
+So using all this data, your HTTP request should be:
+
+```
+POST /someapi HTTP/1.0
+X-NOUNCE: e44fc2ca-460a-4e82-b88f-41dca6cdec19
+X-TIMESTAMP: 2016-03-30T23:54:46
+X-IDENTITY: somekeyid
+X-SIGNATURE: aFRyoKNJxKPtZW4+cywAdiYcIbUbb9ZH5wkzxkG0t0Y=
+
+hello world
+```
