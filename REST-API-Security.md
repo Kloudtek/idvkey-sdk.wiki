@@ -13,7 +13,22 @@ In order to do that, you will need to add three headers to your HTTP request:
 In order to generate the signature, you will need to concatenate various elements of data from the request, before using the API key to sign that data (`\n` = NEWLINE).
 
 ```
-HTTP METHOD (in upper case) + \n + URI + \n + NOUNCE + \n + ISOTIMESTAMP + \n IDENTITY (value of X-IDENTITY header) + \n ( + BASE64_POSTED_DATA (if sending a POST request) )
+HTTP METHOD (in upper case) + \n + URI + \n + NOUNCE + \n + ISOTIMESTAMP + \n IDENTITY (value of X-IDENTITY header) + \n
+```
+
+The whole string should then be converted to bytes using UTF-8, and appended with the POST DATA (if any). This will provide you with the data to be signed
+
+so in java this could would be:
+
+```
+ByteArrayOutputStream buf = new ByteArrayOutputStream();
+String appendedData = method.toUpperCase().trim() + '\n' + uri.trim() + '\n' + nounce + '\n' + timestamp.trim().toUpperCase() + '\n' + identity + '\n');
+buf.write(appendedData.getBytes("UTF-8"));
+if( content != null ) {
+    buf.write(content);
+}
+byte[] dataToSign = buf.toByteArray();
+
 ```
 
 So for example, assuming you have been assigned the following HMAC-256 key (raw key base64 encoded with the id `somekeyid`):
@@ -22,7 +37,7 @@ So for example, assuming you have been assigned the following HMAC-256 key (raw 
 9vY7UUGRlpuk4MxXdTPPbqqFwcKVvpMbFwbGv+b/V2c=
 ```
 
-If you needed to perform a POST operation to the url `https://api.idvkey.com/someapi` and submit the string `hello world` (which base64 encoded is `aGVsbG8gd29ybGQ=`) as payload, you would need to first generate a nounce which for this example will be:
+If you needed to perform a POST operation to the url `https://api.idvkey.com/someapi` and submit the string `hello world` as payload, you would need to first generate a nounce which for this example will be:
 
 ```
 e44fc2ca-460a-4e82-b88f-41dca6cdec19
@@ -42,7 +57,24 @@ https://api.idvkey.com/someapi
 e44fc2ca-460a-4e82-b88f-41dca6cdec19
 2016-03-30T23:54:46
 somekeyid
-aGVsbG8gd29ybGQ=
 ```
 
-(please note there is no newline (\n) at the end of that string)
+Please note there is no newline (\n) at the end of that string. 
+
+Once base64 encoded this string will have the following content (base64 encoded):
+
+```
+R0VUCmh0dHBzOi8vYXBpLmlkdmtleS5jb20vc29tZWFwaQplNDRmYzJjYS00NjBhLTRlODItYjg4Zi00MWRjYTZjZGVjMTkKMjAxNi0wMy0zMFQyMzo1NDo0Ngpzb21la2V5aWQK
+```
+
+But since we're posting data, we should append the "hello world" string to it, so the data to be signed should be (base64 encoded):
+
+```
+R0VUCmh0dHBzOi8vYXBpLmlkdmtleS5jb20vc29tZWFwaQplNDRmYzJjYS00NjBhLTRlODItYjg4Zi00MWRjYTZjZGVjMTkKMjAxNi0wMy0zMFQyMzo1NDo0Ngpzb21la2V5aWQKaGVsbG8gd29ybGQ=
+```
+
+So using the key above you would sign the data which would generate the following signature (base64 encoded)
+
+```
+aFRyoKNJxKPtZW4+cywAdiYcIbUbb9ZH5wkzxkG0t0Y=
+```
