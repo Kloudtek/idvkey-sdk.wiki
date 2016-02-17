@@ -15,3 +15,9 @@ In order to generate the signature, you will need to concatenate various element
 ```
 HTTP METHOD (in upper case) + \n + URI + \n + NOUNCE + \n + ISOTIMESTAMP + \n IDENTITY (value of X-IDENTITY header) + \n ( + BASE64_POSTED_DATA (if sending a POST request) )
 ```
+
+So for example, assuming you have been assigned the following HMAC-256 key (raw key base64 encoded with the id `somekeyid`):
+
+```
+9vY7UUGRlpuk4MxXdTPPbqqFwcKVvpMbFwbGv+b/V2c=
+```
