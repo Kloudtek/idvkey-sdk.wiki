@@ -21,3 +21,28 @@ So for example, assuming you have been assigned the following HMAC-256 key (raw 
 ```
 9vY7UUGRlpuk4MxXdTPPbqqFwcKVvpMbFwbGv+b/V2c=
 ```
+
+If you needed to perform a POST operation to the url `https://api.idvkey.com/someapi` and submit the string `hello world` (which base64 encoded is `aGVsbG8gd29ybGQ=`) as payload, you would need to first generate a nounce which for this example will be:
+
+```
+e44fc2ca-460a-4e82-b88f-41dca6cdec19
+```
+
+For this operation let's assume the timestamp is:
+
+```
+2016-03-30T23:54:46
+```
+
+You would then concatenate all information into the following string:
+
+```
+GET
+https://api.idvkey.com/someapi
+e44fc2ca-460a-4e82-b88f-41dca6cdec19
+2016-03-30T23:54:46
+somekeyid
+aGVsbG8gd29ybGQ=
+```
+
+(please note there is no newline (\n) at the end of that string)
