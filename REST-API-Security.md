@@ -137,6 +137,6 @@ ZTQ0ZmMyY2EtNDYwYS00ZTgyLWI4OGYtNDFkY2E2Y2RlYzE5CmFGUnlvS05KeEtQdFpXNCtjeXdBZGlZ
 
 Using your HMAC key you can create the signature `NTKomKvtl03xIyURWIWNwbcDZe0YW30mcf4y2apBcFA=` which you can compare against the value returned in the header 'X-SIGNATURE' from the response
 
-For a java implementation of this logic it can be found in our open source project kryptotek on github: [https://github.com/Kloudtek/kryptotek-oss/tree/master/rest/shared/src/main/java/com/kloudtek/kryptotek/rest](https://github.com/Kloudtek/kryptotek-oss/tree/master/rest/shared/src/main/java/com/kloudtek/kryptotek/rest)
+For a java implementation of this logic it can be found in our open source project kryptotek on github: [https://github.com/Kloudtek/kryptotek-oss](https://github.com/Kloudtek/kryptotek-oss)
 
-this includes a unit test [https://github.com/Kloudtek/kryptotek-oss/blob/master/rest/shared/src/test/java/com/kloudtek/kryptotek/rest/RESTRequestSignerTest.java](https://github.com/Kloudtek/kryptotek-oss/blob/master/rest/shared/src/test/java/com/kloudtek/kryptotek/rest/RESTRequestSignerTest.java)
+this includes a unit test with the same data as specified above: [https://github.com/Kloudtek/kryptotek-oss/blob/master/rest/shared/src/test/java/com/kloudtek/kryptotek/rest/RESTRequestSignerTest.java](https://github.com/Kloudtek/kryptotek-oss/blob/master/rest/shared/src/test/java/com/kloudtek/kryptotek/rest/RESTRequestSignerTest.java)
