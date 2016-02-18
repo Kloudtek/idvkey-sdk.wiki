@@ -90,3 +90,49 @@ X-SIGNATURE: aFRyoKNJxKPtZW4+cywAdiYcIbUbb9ZH5wkzxkG0t0Y=
 
 hello world
 ```
+
+The response to your require will similarly be signed, this time by concatenating
+
+```
+NOUNCE + \n + REQUEST SIGNATURE + \n + STATUS CODE + \n
+```
+
+Like for the request convert this using base64 encode and append any data returned by the http request.
+
+This logic in java would be:
+
+```
+ByteArrayOutputStream buf = new ByteArrayOutputStream();
+String str = nounce.trim() + "\n" + requestSignature.trim() + "\n" + Integer.toString(statusCode) + "\n";
+buf.write(str.getBytes("UTF-8"));
+if( content != null ) {
+    buf.write(content);
+}
+buf.close();
+byte[] dataToSign = buf.toByteArray();
+```
+
+So for example let's assume the response from that request is
+
+```
+HTTP/1.0 200 OK
+X-SIGNATURE: NTKomKvtl03xIyURWIWNwbcDZe0YW30mcf4y2apBcFA=
+
+success
+```
+
+In order to validate the response you would build the string:
+
+```
+e44fc2ca-460a-4e82-b88f-41dca6cdec19
+aFRyoKNJxKPtZW4+cywAdiYcIbUbb9ZH5wkzxkG0t0Y=
+200
+```
+
+and then append the 'success', which results in the following data (base64 encoded):
+
+```
+ZTQ0ZmMyY2EtNDYwYS00ZTgyLWI4OGYtNDFkY2E2Y2RlYzE5CmFGUnlvS05KeEtQdFpXNCtjeXdBZGlZY0liVWJiOVpINXdrenhrRzB0MFk9CjIwMApzdWNjZXNz
+```
+
+Using your HMAC key you can create the signature `NTKomKvtl03xIyURWIWNwbcDZe0YW30mcf4y2apBcFA=` which you can compare against the value returned in the header 'X-SIGNATURE' from the response
