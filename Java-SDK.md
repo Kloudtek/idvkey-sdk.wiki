@@ -1,0 +1,1 @@
+The java SDK can be downloaded from the [github release page](https://github.com/Kloudtek/idvkey-sdk/releases), and very soon from maven.
